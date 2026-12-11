@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Security — overrides clear ten new audit advisories
+
+New advisories made `pnpm audit` fail on main: cross-spawn (1 critical, 2 high), ws, dompurify, minimatch and glob.
+The overrides now require `cross-spawn` 7.1.1, `ws` 8.23.0, `dompurify` 3.5.0, `minimatch` 11.0.8 and `glob` 14.0.6.
+The old `minimatch@10` override is replaced. `pnpm audit` reports no known vulnerabilities. The license check passes.
+
 ### Security — zod 4 clears the last audit advisory
 
 `zod` 3.25.76 (path `packages/blocks > zod`) had one advisory, fixed from 4.6.6. The three packages that use `zod`
