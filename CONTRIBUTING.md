@@ -12,8 +12,11 @@ deepnote/
 ├── packages/        # Core TypeScript packages
 │   ├── blocks/      # @deepnote/blocks - Block types and schemas
 │   ├── convert/     # @deepnote/convert - CLI for Jupyter ↔ Deepnote conversion
-├── docs/            # Documentation files
-├── .github/         # GitHub workflows & templates
+│   ├── server/      # @deepnote/server - Express backend with Python kernel management
+│   ├── web/         # @deepnote/web - React frontend for the local Deepnote editor
+│   └── database-integrations/ # @deepnote/database-integrations - DB integration types & env-var validation
+├── docs/            # Documentation: product docs + planning/ and analysis/ (see docs/README.md)
+├── .github/         # GitHub config (CODEOWNERS) & workflows
 │   └── workflows/   # CI/CD pipelines
 ├── CONTRIBUTING.md
 └── README.md

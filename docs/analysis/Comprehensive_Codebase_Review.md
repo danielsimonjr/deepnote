@@ -431,6 +431,8 @@ export function isValidImageUrl(url: string): boolean {
 
 ## 5. Dependency Analysis
 
+> 2026-12-28 status: the version inconsistencies below are resolved — zod is unified on v4 (3c67ea3, PR #30), uuid on v14 (5fecbf7, PR #7), yaml bumped (5927a56, PR #10). The overrides now shipped in root `package.json` (`#22`, `#24`, `#33`) are broader than the recommendation in 5.3; that section is historical.
+
 ### 5.1 Version Inconsistencies
 
 | Dependency | blocks    | convert    | server    | Issue           |
@@ -479,13 +481,15 @@ Add to root `package.json`:
 
 ### 6.2 High Priority (This Sprint)
 
-| #   | Recommendation                     | Effort | Impact |
-| --- | ---------------------------------- | ------ | ------ |
-| 6   | Add tests for `BlockContainer.tsx` | 6-8h   | High   |
-| 7   | Add tests for `api/router.ts`      | 6-8h   | High   |
-| 8   | Add tests for `websocket.ts`       | 5-7h   | High   |
-| 9   | Add rate limiting to server        | 2h     | High   |
-| 10  | Standardize dependency versions    | 1h     | Medium |
+| #   | Recommendation                                             | Effort | Impact |
+| --- | ---------------------------------------------------------- | ------ | ------ |
+| 6   | Add tests for `BlockContainer.tsx`                         | 6-8h   | High   |
+| 7   | Add tests for `api/router.ts`                              | 6-8h   | High   |
+| 8   | Add tests for `websocket.ts`                               | 5-7h   | High   |
+| 9   | Add rate limiting to server                                | 2h     | High   |
+| 10  | ~~Standardize dependency versions~~ (done, see note below) | 1h     | Medium |
+
+> #10 shipped: zod unified on v4 (3c67ea3, PR #30), uuid on v14 (5fecbf7, PR #7), yaml bumped (5927a56, PR #10); the 2026 audit-advisory overrides (f83b18e, PR #33, plus #22/#24) go further than this table's suggestion.
 
 ### 6.3 Medium Priority (Next Sprint)
 
