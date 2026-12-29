@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Security — update the CSS selector parser
+
+The `postcss-selector-parser` override now requires 7.1.8 or later.
+The lockfile selects 7.2.1 for the web build to address [the selector parsing advisory](https://github.com/advisories/GHSA-67xj-gfww-g738).
+
 ### Security — overrides clear ten new audit advisories
 
 New advisories made `pnpm audit` fail on main: cross-spawn (1 critical, 2 high), ws, dompurify, minimatch and glob.
