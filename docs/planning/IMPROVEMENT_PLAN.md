@@ -2,27 +2,27 @@
 
 This document outlines the remaining improvements identified during the codebase evaluation. Items already completed are marked as such.
 
-## Completed Items ✅
+## Completed Items ✅ (verified shipped)
 
-### Type Safety
+### ~~Type Safety~~ (done, a36abd9)
 
 - [x] Fixed Zod import syntax (`import { z } from 'zod'`)
 - [x] Created typed Zod schemas for all block metadata (`block-metadata-schemas.ts`)
 - [x] Added Zod validation for Jupyter notebook parsing
 - [x] Replaced `z.any()` with typed schemas in `deepnote-file-schema.ts`
 
-### Error Handling
+### ~~Error Handling~~ (done, 2ec8a9c)
 
 - [x] Created `VisualizationBlockError` class with proper error messages
 - [x] Created `ButtonBlockError` class for button validation errors
 - [x] Changed from silent empty string returns to throwing descriptive errors
 
-### Input Validation
+### ~~Input Validation~~ (done, 2ec8a9c)
 
 - [x] Added `MAX_CUSTOM_DAYS = 36500` constant for date range limits
 - [x] Added slider min/max bounds validation
 
-### Test Coverage
+### ~~Test Coverage~~ (done, 2ec8a9c)
 
 - [x] Added tests for `code-blocks.ts`
 - [x] Added tests for `sql-blocks.ts`
@@ -33,9 +33,9 @@ This document outlines the remaining improvements identified during the codebase
 
 ---
 
-## Phase 1: Validation Gaps ✅
+## ~~Phase 1: Validation Gaps~~ (done, a36abd9)
 
-### 1.1 Date Validation ✅
+### ~~1.1 Date Validation~~ (done, a36abd9)
 
 **File:** `packages/blocks/src/blocks/input-blocks.ts`
 
@@ -43,7 +43,7 @@ This document outlines the remaining improvements identified during the codebase
 - [x] Added `isValidDateRangeOrder()` function to validate date ranges (start <= end)
 - [x] Updated `isValidAbsoluteDateRange()` to use both validations
 
-### 1.2 Image URL Validation ✅
+### ~~1.2 Image URL Validation~~ (done, a36abd9)
 
 **File:** `packages/blocks/src/blocks/image-blocks.ts`
 
@@ -53,7 +53,7 @@ This document outlines the remaining improvements identified during the codebase
 - [x] Whitelisted protocols: http, https, data: (image types only)
 - [x] Blocks javascript: protocol (XSS prevention)
 
-### 1.3 Variable Name Collision Detection ✅
+### ~~1.3 Variable Name Collision Detection~~ (done, a36abd9)
 
 **File:** `packages/blocks/src/blocks/python-utils.ts`
 
@@ -62,7 +62,7 @@ This document outlines the remaining improvements identified during the codebase
 - [x] Added `isPythonKeyword()` and `isPythonBuiltin()` functions
 - [x] Added `validatePythonVariableName()` for comprehensive validation with warnings
 
-### 1.4 Deserialization Error Reporting ✅
+### ~~1.4 Deserialization Error Reporting~~ (done, a36abd9)
 
 **File:** `packages/blocks/src/deserialize-file/deserialize-deepnote-file.ts`
 
@@ -79,7 +79,7 @@ This document outlines the remaining improvements identified during the codebase
 
 **Tasks:**
 
-- [ ] Add tests for empty inputs across all block types
+- [ ] Add tests for empty inputs across all block types (partially covered: `python-utils.test.ts`, `sql-blocks.test.ts`, `data-frame.test.ts` already include empty/malformed-input cases)
 - [ ] Add tests for unicode/special character handling
 - [ ] Add tests for maximum length inputs
 - [ ] Add tests for malformed metadata
@@ -89,7 +89,7 @@ This document outlines the remaining improvements identified during the codebase
 **Tasks:**
 
 - [ ] Add end-to-end tests for notebook conversion
-- [ ] Add tests for round-trip conversions (Deepnote → Jupyter → Deepnote)
+- [ ] Add tests for round-trip conversions (Deepnote → Jupyter → Deepnote). Note: `@deepnote/convert` currently implements only Jupyter → Deepnote (`packages/convert/src/jupyter-to-deepnote.ts`); a Deepnote → Jupyter converter must exist before round-trip tests are possible.
 - [ ] Add tests for real-world notebook files
 
 ### 2.3 Error Path Tests
@@ -104,7 +104,7 @@ This document outlines the remaining improvements identified during the codebase
 
 ## Phase 3: Code Quality & Architecture ✅
 
-### 3.1 Type Improvements ✅
+### ~~3.1 Type Improvements~~ (done, 6410fc4)
 
 **Tasks:**
 
@@ -113,7 +113,7 @@ This document outlines the remaining improvements identified during the codebase
 - [x] Added branded types for IDs (BlockId, NotebookId, ProjectId, IntegrationId)
 - [x] Created helper functions (`asBlockId`, `asNotebookId`, etc.) for type-safe ID creation
 
-### 3.2 Code Organization ✅
+### ~~3.2 Code Organization~~ (done, 6410fc4)
 
 **Tasks:**
 
@@ -132,15 +132,15 @@ This document outlines the remaining improvements identified during the codebase
 
 ---
 
-## Phase 4: Documentation (Partial) ✅
+## Phase 4: Documentation (partial)
 
 ### 4.1 API Documentation ✅
 
 **Tasks:**
 
-- [x] Added JSDoc to `createPythonCode()` with full parameter descriptions and examples
-- [x] Added JSDoc to `createMarkdown()` with examples for different block types
-- [x] Added JSDoc to `stripMarkdown()` with usage examples
+- ~~[x] Added JSDoc to `createPythonCode()` with full parameter descriptions and examples~~ (done, 32fe1d4)
+- ~~[x] Added JSDoc to `createMarkdown()` with examples for different block types~~ (done, 32fe1d4)
+- ~~[x] Added JSDoc to `stripMarkdown()` with usage examples~~ (done, 32fe1d4)
 - [ ] Add JSDoc to remaining public exports (future)
 
 ### 4.2 Architecture Documentation

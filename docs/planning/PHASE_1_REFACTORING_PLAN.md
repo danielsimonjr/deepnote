@@ -1,6 +1,6 @@
 # Phase 1 Refactoring Plan
 
-> Based on findings from [COMPREHENSIVE_CODEBASE_REVIEW.md](../analysis/COMPREHENSIVE_CODEBASE_REVIEW.md)
+> Based on findings from [Comprehensive_Codebase_Review.md](../analysis/Comprehensive_Codebase_Review.md)
 >
 > **Goal:** Address technical debt, reduce code duplication, and improve maintainability before it compounds.
 
@@ -244,7 +244,7 @@ describe("dateRangePastPeriod", () => {
 **Files Affected:**
 
 - `packages/blocks/src/python-code.ts`
-- `packages/blocks/src/blocks/index.ts`
+- `packages/blocks/src/blocks.ts` (the block type barrel; `blocks/index.ts` does not exist)
 
 ### Task 2.1: Define Block Handler Registry Type
 
@@ -1571,6 +1571,6 @@ After Phase 1 completion:
 ---
 
 _Plan created: 2025-12-29_
-_Based on: COMPREHENSIVE_CODEBASE_REVIEW.md_
+_Based on: [Comprehensive_Codebase_Review.md](../analysis/Comprehensive_Codebase_Review.md)_
 _Estimated sprints: 8_
 _Estimated tasks: 40_
